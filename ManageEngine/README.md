@@ -6,6 +6,13 @@ Forescout eyeExtend Connect ManageEngine Patch Manager Plus App README.md
 A list of our trademarks and patents can be found at https://www.Forescout.com/company/legal/intellectual-property-patents-trademarks.
 Other brands, products, or service names may be trademarks or service marks of their respective owners.
 
+## Release 2.2.1
+-----------------------------------------------
+1. Migrated API requests from HTTP and ManageEngine API 1.3 to HTTPS and API 1.4, covering authentication, server summary, computer discovery, Resource ID lookup, agent status, inventory, missing patches, patch scans, and patch installation.
+2. Changed the default Desktop Central server port from TCP 8020 to TCP 8383.
+
+**TLS note:** The current HTTPS implementation disables server certificate and hostname verification; HTTPS encrypts traffic but does not validate the server's identity.
+
 ## Updates / Features(as of July 16, 2022):
 -----------------------------------------------
 1. Changed to version 2.1, minor code revisions;
@@ -78,7 +85,7 @@ You can refer to the Forescout eyeExtend Connect Module: Connect Application Bui
 ### Panels
 #### Device
 User can add ManageEngine Patch Manager server to the App.
-- Server name shall be the ManageEngine server in "http://<ManageEngineServerNameOrIP>" format
+- Server IP Address shall be the ManageEngine server IP address without a URL scheme. The App uses HTTPS on TCP port 8383 by default.
 - User shall be admin that can access MnageEngine web APIs via management interface
 - Password shall be the admin password that can be used to do web API call to ManageEngine server
 - User can test the device by clicking TEST button after applying changes.
