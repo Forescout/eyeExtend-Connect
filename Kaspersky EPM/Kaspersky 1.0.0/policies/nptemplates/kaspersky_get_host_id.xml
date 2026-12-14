@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RULES>
+    <RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="Select P-iwindows in Scope. Add hosts with a Kaspersky Host ID to P-Kapsersky host ID Obtained." ENABLED="false" ID="6301069298906407035" META_TYPE="COMPLY" NAME="1. Kaspersky - Get Host ID" NOT_COND_UPDATE="true" UPGRADE_PERFORMED="true">
+        <GROUP_IN_FILTER />
+        <INACTIVITY_TTL TTL="0" USE_DEFAULT="true" />
+        <ADMISSION_RESOLVE_DELAY TTL="0" USE_DEFAULT="true" />
+        <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+            <ADMISSION ALL="true" />
+        </MATCH_TIMING>
+        <EXCEPTION NAME="ip" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="mac" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="nbthost" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="user" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="group" UNKNOWN_EVAL="UNMATCH" />
+        <ORIGIN NAME="CUSTOM" />
+        <UNMATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+            <ADMISSION ALL="true" />
+        </UNMATCH_TIMING>
+        <RANGE FROM="0.0.0.0" TO="255.255.255.255" />
+        <SUBNET address="::" prefix="0" />
+        <RULE_CHAIN>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="149649705676036153" NAME="Kaspersky Host ID Obtained" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="COMPLY" />
+                <EXPRESSION EXPR_TYPE="SIMPLE">
+                    <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_host_id" LABEL="Kaspersky Host ID" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                        <FILTER CASE_SENSITIVE="false" FILTER_ID="-1384490330805764155" TYPE="any">
+                            <VALUE VALUE2="Any" />
+                        </FILTER>
+                    </CONDITION>
+                </EXPRESSION>
+                <ACTION DISABLED="false" NAME="add-to-group">
+                    <PARAM NAME="temporary" VALUE="true" />
+                    <PARAM NAME="group-name" VALUE="id:4531385496609860971;name:P-Kapsersky host ID Obtained" />
+                    <PARAM NAME="item_key" VALUE="mac_or_ip" />
+                    <PARAM NAME="comment" VALUE="" />
+                    <SCHEDULE>
+                        <START Class="Immediately" />
+                        <OCCURENCE onStart="true" />
+                    </SCHEDULE>
+                </ACTION>
+            </INNER_RULE>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-3617671603593856851" NAME="Irresolvable" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="NA" />
+            </INNER_RULE>
+        </RULE_CHAIN>
+        <REPORT_TABLES />
+    </RULE>
+</RULES>

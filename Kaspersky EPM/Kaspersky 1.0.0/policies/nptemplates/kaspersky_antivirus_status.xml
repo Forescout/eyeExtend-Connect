@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RULES>
+    <RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="Check members of P-Kapsersky host ID Obtained with a Kaspersky Host ID." ENABLED="false" ID="6663384464735169489" META_TYPE="COMPLY" NAME="2. Kaspersky - Antivirus Status" NOT_COND_UPDATE="true" UPGRADE_PERFORMED="true">
+        <GROUP_IN_FILTER />
+        <INACTIVITY_TTL TTL="0" USE_DEFAULT="true" />
+        <ADMISSION_RESOLVE_DELAY TTL="0" USE_DEFAULT="true" />
+        <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+            <ADMISSION ALL="true" />
+        </MATCH_TIMING>
+        <EXPRESSION EXPR_TYPE="AND">
+            <EXPRESSION EXPR_TYPE="SIMPLE">
+                <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="in-group" LABEL="Member of Group" LEFT_PARENTHESIS="0" LOGIC="AND" RET_VALUE_ON_UKNOWN="IRRESOLVED" RIGHT_PARENTHESIS="0">
+                    <FILTER FILTER_ID="-592411476634865471">
+                        <GROUP ID="4531385496609860971" NAME="P-Kapsersky host ID Obtained" />
+                    </FILTER>
+                </CONDITION>
+            </EXPRESSION>
+            <EXPRESSION EXPR_TYPE="SIMPLE">
+                <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_host_id" LABEL="Kaspersky Host ID" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                    <FILTER CASE_SENSITIVE="false" FILTER_ID="-1070527540939836221" TYPE="any">
+                        <VALUE VALUE2="Any" />
+                    </FILTER>
+                </CONDITION>
+            </EXPRESSION>
+        </EXPRESSION>
+        <EXCEPTION NAME="ip" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="mac" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="nbthost" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="user" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="group" UNKNOWN_EVAL="UNMATCH" />
+        <ORIGIN NAME="CUSTOM" />
+        <UNMATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+            <ADMISSION ALL="true" />
+        </UNMATCH_TIMING>
+        <RANGE FROM="0.0.0.0" TO="255.255.255.255" />
+        <SUBNET address="::" prefix="0" />
+        <RULE_CHAIN>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-3231161825762311343" NAME="Antivirus Running and Up to Date" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="COMPLY" />
+                <EXPRESSION EXPR_TYPE="AND">
+                    <EXPRESSION EXPR_TYPE="SIMPLE">
+                        <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_av_running" LABEL="Kaspersky AV Running" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                            <FILTER VALUE="true" FILTER_ID="1419196189003772800" />
+                        </CONDITION>
+                    </EXPRESSION>
+                    <EXPRESSION EXPR_TYPE="NOT">
+                        <EXPRESSION EXPR_TYPE="SIMPLE">
+                            <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_last_antivirus_update_date" LABEL="Kaspersky Last Antivirus Update Date" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0" INNER_NOT="true">
+                                <FILTER NEWER="false" OCCURRED="false" RELATIVE="true" VALUE="1209600" FILTER_ID="-5821086844527309928" />
+                            </CONDITION>
+                        </EXPRESSION>
+                    </EXPRESSION>
+                </EXPRESSION>
+            </INNER_RULE>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-1089057660799104247" NAME="Antivirus Running and Not Up to Date" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="NOT_COMPLY" />
+                <EXPRESSION EXPR_TYPE="SIMPLE">
+                    <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_av_running" LABEL="Kaspersky AV Running" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                        <FILTER VALUE="true" FILTER_ID="-4184932365637870351" />
+                    </CONDITION>
+                </EXPRESSION>
+            </INNER_RULE>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-8398891028337177313" NAME="Antivirus Not Running" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="NOT_COMPLY" />
+                <EXPRESSION EXPR_TYPE="SIMPLE">
+                    <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_av_installed" LABEL="Kaspersky AV Installed" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                        <FILTER VALUE="true" FILTER_ID="-6158172686289653519" />
+                    </CONDITION>
+                </EXPRESSION>
+            </INNER_RULE>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-406232200070063736" NAME="Antivirus Not Installed" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="NOT_COMPLY" />
+                <EXPRESSION EXPR_TYPE="SIMPLE">
+                    <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_av_installed" LABEL="Kaspersky AV Installed" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                        <FILTER VALUE="false" FILTER_ID="-7181719911201001708" />
+                    </CONDITION>
+                </EXPRESSION>
+            </INNER_RULE>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="6806514581382823529" NAME="Irresolvable" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="NA" />
+            </INNER_RULE>
+        </RULE_CHAIN>
+        <REPORT_TABLES />
+    </RULE>
+</RULES>

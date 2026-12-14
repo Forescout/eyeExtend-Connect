@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RULES>
+    <RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="Check members of P-Kapsersky host ID Obtained with a Kaspersky Host ID." ENABLED="false" ID="-5390168828207891265" META_TYPE="COMPLY" NAME="4. Kaspersky - Network Agent Connection Status" NOT_COND_UPDATE="true" UPGRADE_PERFORMED="true">
+        <GROUP_IN_FILTER />
+        <INACTIVITY_TTL TTL="0" USE_DEFAULT="true" />
+        <ADMISSION_RESOLVE_DELAY TTL="0" USE_DEFAULT="true" />
+        <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+            <ADMISSION ALL="true" />
+        </MATCH_TIMING>
+        <EXPRESSION EXPR_TYPE="AND">
+            <EXPRESSION EXPR_TYPE="SIMPLE">
+                <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="in-group" LABEL="Member of Group" LEFT_PARENTHESIS="0" LOGIC="AND" RET_VALUE_ON_UKNOWN="IRRESOLVED" RIGHT_PARENTHESIS="0">
+                    <FILTER FILTER_ID="6416374939634089409">
+                        <GROUP ID="4531385496609860971" NAME="P-Kapsersky host ID Obtained" />
+                    </FILTER>
+                </CONDITION>
+            </EXPRESSION>
+            <EXPRESSION EXPR_TYPE="SIMPLE">
+                <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_host_id" LABEL="Kaspersky Host ID" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                    <FILTER CASE_SENSITIVE="false" FILTER_ID="7083379814833291336" TYPE="any">
+                        <VALUE VALUE2="Any" />
+                    </FILTER>
+                </CONDITION>
+            </EXPRESSION>
+        </EXPRESSION>
+        <EXCEPTION NAME="ip" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="mac" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="nbthost" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="user" UNKNOWN_EVAL="UNMATCH" />
+        <EXCEPTION NAME="group" UNKNOWN_EVAL="UNMATCH" />
+        <ORIGIN NAME="CUSTOM" />
+        <UNMATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+            <ADMISSION ALL="true" />
+        </UNMATCH_TIMING>
+        <RANGE FROM="0.0.0.0" TO="255.255.255.255" />
+        <SUBNET address="::" prefix="0" />
+        <RULE_CHAIN>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-6036814953372746351" NAME="Network Agent Contact Within 24 Hours" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="COMPLY" />
+                <EXPRESSION EXPR_TYPE="AND">
+                    <EXPRESSION EXPR_TYPE="SIMPLE">
+                        <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_network_agent_installed" LABEL="Kaspersky Network Agent Installed" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                            <FILTER VALUE="true" FILTER_ID="1488205880074381368" />
+                        </CONDITION>
+                    </EXPRESSION>
+                    <EXPRESSION EXPR_TYPE="NOT">
+                        <EXPRESSION EXPR_TYPE="SIMPLE">
+                            <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_last_connection_time" LABEL="Kaspersky Last Connection Time" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0" INNER_NOT="true">
+                                <FILTER NEWER="false" OCCURRED="false" RELATIVE="true" VALUE="86400" FILTER_ID="-8781119376981628674" />
+                            </CONDITION>
+                        </EXPRESSION>
+                    </EXPRESSION>
+                </EXPRESSION>
+            </INNER_RULE>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-2465134628405422558" NAME="No Confirmed Network Agent Contact Within 24 Hours" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="NOT_COMPLY" />
+                <EXPRESSION EXPR_TYPE="SIMPLE">
+                    <CONDITION EMPTY_LIST_VALUE="false" FIELD_NAME="connect_kaspersky_network_agent_installed" LABEL="Kaspersky Network Agent Installed" LEFT_PARENTHESIS="0" LOGIC="AND" PLUGIN_NAME="Connect" PLUGIN_UNIQUE_NAME="connect_module" PLUGIN_VESRION="1.5.0" PLUGIN_VESRION_NUMBER="15000236" RET_VALUE_ON_UKNOWN="UNMATCH" RIGHT_PARENTHESIS="0">
+                        <FILTER VALUE="true" FILTER_ID="1730540149685707622" />
+                    </CONDITION>
+                </EXPRESSION>
+            </INNER_RULE>
+            <INNER_RULE APP_VERSION="8.2.2-731" CACHE_TTL="259200" CACHE_TTL_SYNCED="true" CLASSIFICATION="REG_STATUS" DESCRIPTION="" ID="-5253543582860793689" NAME="Irresolvable" NOT_COND_UPDATE="true" RECHECK_MAIN_RULE_DEF="true">
+                <MATCH_TIMING RATE="28800" SKIP_INACTIVE="true">
+                    <ADMISSION ALL="true" />
+                </MATCH_TIMING>
+                <META_TYPE STATE="NA" />
+            </INNER_RULE>
+        </RULE_CHAIN>
+        <REPORT_TABLES />
+    </RULE>
+</RULES>
